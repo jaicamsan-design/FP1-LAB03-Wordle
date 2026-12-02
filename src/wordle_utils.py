@@ -102,16 +102,17 @@ def marcar_amarillos(intento:str, verdes: str, restantes:str) -> str:
     '''
     colores = ""
 
-    for i in verdes:
-        if i == "V":
+    for a, b in zip(intento, verdes):
+        if b == "V":
             colores += "V"
 
         else:
-            if i in restantes:
+            if a in restantes:
                 colores += "A"
+                restantes = restantes.replace(a, "", 1)
 
-
-
+            else:
+                colores += "_"
 
     return colores
 
@@ -124,7 +125,9 @@ def obtener_pistas(palabra_secreta: str, intento: str) -> str:
     Devuelve:
         Una cadena de 5 caracteres con 'V', 'A' y '_'
     """
-    # TODO: Implementa esta función
-    return "_____"  # Elimina esta línea cuando la implementes
+    cadena_verdes = marcar_verdes(palabra_secreta, intento)
+    dato1, dato2 = cadena_verdes
+    resultado = marcar_amarillos(intento, dato1, dato2)
+    return resultado  # Elimina esta línea cuando la implementes
 
 
